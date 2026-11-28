@@ -1,0 +1,318 @@
+# Kodi Media Center language file
+# Addon Name: own.audio
+# Addon id: plugin.audio.ownaudio
+msgid ""
+msgstr ""
+"Project-Id-Version: plugin.audio.ownaudio\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#30010"
+msgid "Remove from this Kodi"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Add someone…"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Hi, %s!"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Remove %s from this Kodi?"
+msgstr ""
+
+msgctxt "#30014"
+msgid "%s was signed out. Remove and add them again."
+msgstr ""
+
+msgctxt "#30020"
+msgid "Continue listening"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Music"
+msgstr ""
+
+msgctxt "#30022"
+msgid "Audiobooks"
+msgstr ""
+
+msgctxt "#30023"
+msgid "Podcasts"
+msgstr ""
+
+msgctxt "#30024"
+msgid "Search"
+msgstr ""
+
+msgctxt "#30030"
+msgid "Artists"
+msgstr ""
+
+msgctxt "#30031"
+msgid "Albums"
+msgstr ""
+
+msgctxt "#30032"
+msgid "Songs"
+msgstr ""
+
+msgctxt "#30033"
+msgid "Genres"
+msgstr ""
+
+msgctxt "#30034"
+msgid "Playlists"
+msgstr ""
+
+msgctxt "#30035"
+msgid "Smart playlists"
+msgstr ""
+
+msgctxt "#30036"
+msgid "Favourite songs"
+msgstr ""
+
+msgctxt "#30037"
+msgid "Recently added"
+msgstr ""
+
+msgctxt "#30038"
+msgid "Random mix"
+msgstr ""
+
+msgctxt "#30040"
+msgid "All books"
+msgstr ""
+
+msgctxt "#30041"
+msgid "In progress"
+msgstr ""
+
+msgctxt "#30042"
+msgid "Finished"
+msgstr ""
+
+msgctxt "#30043"
+msgid "Authors"
+msgstr ""
+
+msgctxt "#30044"
+msgid "Series"
+msgstr ""
+
+msgctxt "#30045"
+msgid "Collections"
+msgstr ""
+
+msgctxt "#30046"
+msgid "Favourites"
+msgstr ""
+
+msgctxt "#30050"
+msgid "Play"
+msgstr ""
+
+msgctxt "#30051"
+msgid "Shuffle"
+msgstr ""
+
+msgctxt "#30052"
+msgid "Resume from %s"
+msgstr ""
+
+msgctxt "#30053"
+msgid "Play from the beginning"
+msgstr ""
+
+msgctxt "#30054"
+msgid "Chapters"
+msgstr ""
+
+msgctxt "#30056"
+msgid "Part %d"
+msgstr ""
+
+msgctxt "#30057"
+msgid "More episodes"
+msgstr ""
+
+msgctxt "#30058"
+msgid "Mark as played"
+msgstr ""
+
+msgctxt "#30059"
+msgid "Mark as unplayed"
+msgstr ""
+
+msgctxt "#30060"
+msgid "Check for new episodes"
+msgstr ""
+
+msgctxt "#30061"
+msgid "%d unplayed"
+msgstr ""
+
+msgctxt "#30062"
+msgid "%d songs"
+msgstr ""
+
+msgctxt "#30064"
+msgid "%d books"
+msgstr ""
+
+msgctxt "#30065"
+msgid "%d chapters"
+msgstr ""
+
+msgctxt "#30068"
+msgid "Podcast"
+msgstr ""
+
+msgctxt "#30072"
+msgid "played"
+msgstr ""
+
+msgctxt "#30073"
+msgid "Checking for new episodes…"
+msgstr ""
+
+msgctxt "#30074"
+msgid "from the publisher"
+msgstr ""
+
+msgctxt "#30075"
+msgid "Now playing"
+msgstr ""
+
+msgctxt "#30076"
+msgid "part %d of %d"
+msgstr ""
+
+msgctxt "#30080"
+msgid "Previous"
+msgstr ""
+
+msgctxt "#30081"
+msgid "Back 15 seconds"
+msgstr ""
+
+msgctxt "#30082"
+msgid "Play / pause"
+msgstr ""
+
+msgctxt "#30083"
+msgid "Forward 30 seconds"
+msgstr ""
+
+msgctxt "#30084"
+msgid "Next"
+msgstr ""
+
+msgctxt "#30085"
+msgid "Playback speed"
+msgstr ""
+
+msgctxt "#30086"
+msgid "Sleep timer"
+msgstr ""
+
+msgctxt "#30087"
+msgid "Sleep in %d min"
+msgstr ""
+
+msgctxt "#30088"
+msgid "Up next: %s"
+msgstr ""
+
+msgctxt "#30089"
+msgid "Slower"
+msgstr ""
+
+msgctxt "#30090"
+msgid "Faster"
+msgstr ""
+
+msgctxt "#30091"
+msgid "Off"
+msgstr ""
+
+msgctxt "#30092"
+msgid "In %d minutes"
+msgstr ""
+
+msgctxt "#30093"
+msgid "At the end of this one"
+msgstr ""
+
+msgctxt "#30100"
+msgid "General"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Server"
+msgstr ""
+
+msgctxt "#30102"
+msgid "The own.audio server new sign-ins use. People already signed in keep their own server."
+msgstr ""
+
+msgctxt "#30103"
+msgid "Device name"
+msgstr ""
+
+msgctxt "#30104"
+msgid "How this Kodi is named when someone approves its sign-in code."
+msgstr ""
+
+msgctxt "#30200"
+msgid "Sign in to own.audio"
+msgstr ""
+
+msgctxt "#30201"
+msgid "Scan the code with your phone, or open"
+msgstr ""
+
+msgctxt "#30202"
+msgid "Approve this code in the own.audio app"
+msgstr ""
+
+msgctxt "#30203"
+msgid "Getting a code…"
+msgstr ""
+
+msgctxt "#30204"
+msgid "Waiting for approval… (%d:%02d)"
+msgstr ""
+
+msgctxt "#30205"
+msgid "Signed in. Setting up…"
+msgstr ""
+
+msgctxt "#30206"
+msgid "The sign-in was declined."
+msgstr ""
+
+msgctxt "#30300"
+msgid "Can't reach the server."
+msgstr ""
+
+msgctxt "#30301"
+msgid "The server is taking too long to answer."
+msgstr ""
+
+msgctxt "#30302"
+msgid "Server error (HTTP %d)."
+msgstr ""
+
+msgctxt "#30303"
+msgid "Something went wrong."
+msgstr ""
+
+msgctxt "#30105"
+msgid "Open Now playing when playback starts"
+msgstr ""
