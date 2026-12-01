@@ -296,7 +296,7 @@ class Client(object):
         return out
 
     def search(self, q):
-        d = self.get("/api/v2/search", q=q, limit=50, types="tracks,books,podcasts,episodes",
+        d = self.get("/api/v2/search", q=q, limit=50, types="artists,albums,tracks,books,podcasts,episodes",
                      include="albums,contributors") or {}
         inc = Included(d)
         shows = {}
@@ -304,6 +304,9 @@ class Client(object):
             if e["podcast_id"] not in shows:
                 shows[e["podcast_id"]] = self.get("/api/v2/podcasts/%s" % e["podcast_id"]) or {}
         return {
+            "artists": [{"id": a["id"], "artist": a.get("name"), "cover": a.get("image")}
+                        for a in d.get("artists") or []],
+            "albums": [album_view(a, inc) for a in d.get("albums") or []],
             "tracks": [track_view(t, inc) for t in d.get("tracks") or []],
             "books": [book_view(b, inc) for b in d.get("books") or []],
             "podcasts": [podcast_view(p, inc) for p in d.get("podcasts") or []],

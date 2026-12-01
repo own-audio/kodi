@@ -20,6 +20,8 @@ from . import api, profiles, shared
 
 ADDON = profiles.addon()
 BASE = sys.argv[0]
+# The URL Kodi called this time, query included.
+SELF = BASE + (sys.argv[2] if len(sys.argv) > 2 else "")
 HANDLE = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].lstrip("-").isdigit() else -1
 PLAYLIST_MUSIC = getattr(xbmc, "PLAYLIST_MUSIC", 0)
 FANART = ADDON.getAddonInfo("fanart")
@@ -421,7 +423,7 @@ def track(c, pid, params):
     stream = c.track_stream(params["id"])
     shared.remember(stream, {"pid": pid, "kind": "music", "id": params["id"],
                              "duration": int(params.get("dur") or 0),
-                             "cover": View(c, pid).art(params.get("cover")) or "", "context": L(30021)})
+                             "cover": View(c, pid).art(params.get("cover")) or "", "context": L(30021)}, src=SELF)
     xbmcplugin.setResolvedUrl(HANDLE, True, xbmcgui.ListItem(path=stream, offscreen=True))
 
 
@@ -599,7 +601,7 @@ def bookfile(c, pid, params):
                              "duration": f.get("duration_secs"), "seek": int(params.get("seek") or 0),
                              "last_part": params.get("last") == "1", "chapters": chapters,
                              "cover": View(c, pid).art(b.get("cover")) or "",
-                             "context": context})
+                             "context": context}, src=SELF)
     xbmcplugin.setResolvedUrl(HANDLE, True, xbmcgui.ListItem(path=stream, offscreen=True))
 
 
@@ -651,7 +653,7 @@ def episode(c, pid, params):
     shared.remember(stream, {"pid": pid, "kind": "podcast", "id": eid,
                              "duration": int(params.get("dur") or 0), "seek": int(seek),
                              "cover": View(c, pid).art(params.get("cover")) or "",
-                             "context": "%s · %s" % (L(30023), params.get("ft") or "")})
+                             "context": "%s · %s" % (L(30023), params.get("ft") or "")}, src=SELF)
     xbmcplugin.setResolvedUrl(HANDLE, True, xbmcgui.ListItem(path=stream, offscreen=True))
 
 
@@ -680,6 +682,13 @@ def search(c, pid, params):
         return
     v = View(c, pid, "songs")
     found = c.search(q)
+    # Someone looking for a band on a TV types its name: the artist and their
+    # albums come first, the songs that matched last.
+    for a in found["artists"]:
+        v.folder(a.get("artist") or "?", url(action="artist", p=pid, id=a["id"]), cover=a.get("cover"),
+                 info=dict(artist=a.get("artist"), mediatype="artist"))
+    for a in found["albums"]:
+        v.album(a)
     for b in found["books"]:
         v.book(b)
     for f in found["podcasts"]:

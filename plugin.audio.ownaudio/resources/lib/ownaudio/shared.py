@@ -24,14 +24,16 @@ def set(key, value):  # noqa: A001 — mirrors Kodi's own naming
     _home().setProperty(key, value)
 
 
-def remember(url, meta):
-    """What a stream URL is, so the service knows what Kodi is playing."""
+def remember(url, meta, src=""):
+    """What a stream URL is, so the service knows what Kodi is playing. `src` is
+    the plugin URL it was resolved from: when Kodi gets the next item of a queue
+    ready ahead of time, it reports that one as the playing file instead."""
     try:
         items = json.loads(get(RESOLVED) or "[]")
     except ValueError:
         items = []
     items = [i for i in items if i.get("url") != url][-(KEEP - 1):]
-    items.append(dict(meta, url=url))
+    items.append(dict(meta, url=url, src=src))
     set(RESOLVED, json.dumps(items))
 
 
@@ -40,4 +42,4 @@ def lookup(url):
         items = json.loads(get(RESOLVED) or "[]")
     except ValueError:
         return None
-    return next((i for i in reversed(items) if i.get("url") == url), None)
+    return next((i for i in reversed(items) if url in (i.get("url"), i.get("src"))), None)

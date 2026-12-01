@@ -84,6 +84,11 @@
       <left>840</left><top>620</top><width>960</width><height>10</height>
       <texturebg colordiffuse="33FFFFFF">white.png</texturebg>
       <midtexture colordiffuse="FF6E44FF">white.png</midtexture>
+      <!-- Left empty on purpose: otherwise the skin's own defaults fill them in
+           and draw its progress bar, in its colours and at the wrong length. -->
+      <lefttexture></lefttexture>
+      <righttexture></righttexture>
+      <overlaytexture></overlaytexture>
       <info>Player.Progress</info>
     </control>
     <control type="label">

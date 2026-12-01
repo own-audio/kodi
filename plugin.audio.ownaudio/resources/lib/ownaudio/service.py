@@ -15,6 +15,9 @@ import xbmc
 from . import api, nowplaying, profiles, shared
 
 SAVE_EVERY = 30
+# Kodi reports "stopped" before it starts the next item on "next"; a stop is
+# only real if nothing has started this many seconds later.
+STOP_GRACE = 2
 PLAY_KIND = {"music": "track", "audiobook": "book", "podcast": "episode"}
 # own.audio's words for why a play ended; Kodi's errors have none.
 ENDED = {"ended": "completed", "skipped": "skipped", "stopped": "stopped"}
@@ -43,6 +46,7 @@ class Tracker(xbmc.Player):
     def __init__(self):
         super(Tracker, self).__init__()
         self.cur = None
+        self.stopped_at = None
         self.stop_requested = False
         self.lock = threading.Lock()
 
@@ -50,7 +54,11 @@ class Tracker(xbmc.Player):
     def onAVStarted(self):
         with self.lock:
             had_item = self.cur is not None
-            self._finish("skipped")
+            # Moving on inside a queue: Kodi sends no "ended" for the item
+            # before, so where it got to tells a finished one from a skipped one.
+            done = bool(self.cur) and self._done(False)
+            self._finish("ended" if done else "skipped", ended=done)
+            self.stopped_at = None
             self.stop_requested = False
             if had_item and shared.get(shared.SLEEP_END) == "1":
                 # Sleep timer set to "end of this one": the next one doesn't start.
@@ -72,7 +80,10 @@ class Tracker(xbmc.Player):
                             position=0.0, session=uuid.uuid4().hex)
             shared.set(shared.NOW, json.dumps({k: meta.get(k) for k in ("kind", "cover", "context", "chapters")}))
             if meta.get("seek"):
-                self.seekTime(float(meta["seek"]))
+                try:
+                    self.seekTime(float(meta["seek"]))
+                except RuntimeError:  # stopped again before it got going
+                    pass
             log("playing %s %s" % (meta["kind"], meta["id"]))
         if profiles.addon().getSettingBool("open_nowplaying"):
             open_nowplaying()
@@ -83,11 +94,14 @@ class Tracker(xbmc.Player):
 
     def onPlayBackStopped(self):
         with self.lock:
-            self._finish("stopped")
-        clear_now()
+            if self.cur:
+                self.stopped_at = time.time()
+            else:
+                clear_now()
 
     def onPlayBackEnded(self):
         with self.lock:
+            self.stopped_at = None
             self._finish("ended", ended=True)
         clear_now()
 
@@ -98,6 +112,11 @@ class Tracker(xbmc.Player):
     # called every second by the service loop
     def tick(self):
         with self.lock:
+            if self.stopped_at and time.time() - self.stopped_at >= STOP_GRACE:
+                self.stopped_at = None
+                self._finish("stopped")
+                clear_now()
+                return
             if not self.cur or not self.isPlayingAudio():
                 return
             until = shared.get(shared.SLEEP)

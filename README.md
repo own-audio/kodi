@@ -12,8 +12,9 @@ music, audiobooks and podcasts. Kodi 19 (Matrix) or later.
   A book resumes where you stopped and lists its chapters.
 - **Podcasts**: your shows with unplayed counts. Episodes resume and can be marked as played.
 - **Search** across all three.
-- A **Now playing** screen with chapters, skip back 15 s / forward 30 s, playback speed and a
-  sleep timer.
+- A **Now playing** screen with chapters, skip back 15 s / forward 30 s and a sleep timer.
+  Playback speed shows up only where Kodi can change the tempo; Kodi's music player can't,
+  so on most systems there is none.
 
 Where you are in a book or episode is saved to own.audio, so you can carry on in the other apps.
 

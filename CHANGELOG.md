@@ -24,6 +24,19 @@ All notable changes to this project are documented here. The format follows
 - The number of albums beside each artist, of books beside each author and of songs beside
   each genre: API v2's lists don't carry them.
 
+### Fixed
+
+- The progress bar on the Now playing screen showed the skin's own bar, in its colours and at
+  the wrong length; it now follows the time.
+- A song Kodi got ready ahead of time (the next one in an album or playlist) wasn't followed:
+  no listening history, and the Now playing screen didn't know it.
+- Listening history: a song that played to the end in a queue was reported as skipped, and one
+  skipped with "next" as stopped.
+
+### Added
+
+- Search also finds artists and albums, listed before the songs.
+
 ## [0.1.3] — 2026-10-31
 
 ### Fixed
